@@ -2,10 +2,11 @@ from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib import messages
 from django.contrib.auth import authenticate, login, logout
 from django.contrib.auth.decorators import login_required
+from django.views.decorators.cache import never_cache
 from django.db.models import Sum, Q, Count, F
 from django.http import JsonResponse
 from django.utils import timezone
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, time
 from .models import Paciente, Cita, HistoriaClinica, Tratamiento, Pago
 from .forms import CitaEstadoForm, CitaForm, PacienteForm, PagoForm, TratamientoForm
 
@@ -88,6 +89,7 @@ def _validar_rango_fechas(request, fecha_inicio, fecha_fin):
     return True
 
 
+@never_cache
 def login_view(request):
     if request.method == 'POST':
         username = request.POST.get('username')
@@ -105,6 +107,7 @@ def login_view(request):
     return render(request, 'core/login.html')
 
 
+@never_cache
 def logout_view(request):
     logout(request)
     messages.info(request, 'Has cerrado sesión exitosamente')
@@ -331,6 +334,17 @@ def cita_disponibilidad(request):
         return JsonResponse({
             'disponible': False,
             'mensaje': 'La hora de fin debe ser posterior a la hora de inicio.',
+        })
+
+    dentro_jornada = (
+        (time(7, 0) <= hora and hora_fin <= time(12, 0))
+        or (time(14, 0) <= hora and hora_fin <= time(17, 0))
+    )
+    if not dentro_jornada:
+        return JsonResponse({
+            'disponible': False,
+            'mensaje': 'El horario está fuera del horario del consultorio: '
+                       '7:00 a. m.–12:00 m. y 2:00 p. m.–5:00 p. m.',
         })
 
     conflictos = (Cita.objects

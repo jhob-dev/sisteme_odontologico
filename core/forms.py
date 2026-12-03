@@ -202,10 +202,26 @@ class CitaForm(forms.ModelForm):
             raise ValidationError('La fecha no puede ser anterior a hoy.')
         return fecha
 
+    JORNADA_MAÑANA = (time(7, 0), time(12, 0))
+    JORNADA_TARDE = (time(14, 0), time(17, 0))
+    HORARIO_ERROR = (
+        'Las citas solo pueden agendarse de 7:00 a. m. a 12:00 m. '
+        'y de 2:00 p. m. a 5:00 p. m.'
+    )
+
+    @classmethod
+    def _dentro_de_jornada(cls, inicio, fin):
+        for ini_jornada, fin_jornada in (cls.JORNADA_MAÑANA, cls.JORNADA_TARDE):
+            if ini_jornada <= inicio and fin <= fin_jornada:
+                return True
+        return False
+
     def clean_hora(self):
         hora = self.cleaned_data.get('hora')
-        if hora and not (time(7, 0) <= hora <= time(16, 0)):
-            raise ValidationError('La hora debe estar entre las 07:00 a. m. y las 04:00 p. m.')
+        if hora and not (time(7, 0) <= hora < time(17, 0)):
+            raise ValidationError(self.HORARIO_ERROR)
+        if hora and time(12, 0) <= hora < time(14, 0):
+            raise ValidationError(self.HORARIO_ERROR)
         return hora
 
     def clean_hora_fin(self):
@@ -222,6 +238,9 @@ class CitaForm(forms.ModelForm):
         hora_fin = cleaned_data.get('hora_fin')
         if not (fecha and hora and hora_fin):
             return cleaned_data
+
+        if not self._dentro_de_jornada(hora, hora_fin):
+            raise ValidationError(self.HORARIO_ERROR)
 
         citas_conflictivas = Cita.objects.filter(
             fecha=fecha,

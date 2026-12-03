@@ -20,7 +20,6 @@
                 {% endfor %}
             </select>
             {% include 'core/_busqueda.html' %}
-            <button type="submit" class="btn" style="padding: 10px 20px;">🔍 Buscar</button>
             {% if q %}
             <a href="{% url 'lista_pagos' %}" class="btn btn-danger" style="padding: 10px 20px;">✖ Limpiar</a>
             {% endif %}

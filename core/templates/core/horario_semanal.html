@@ -8,7 +8,6 @@
 
     <form method="GET" class="barra-busqueda">
         {% include 'core/_busqueda.html' %}
-        <button type="submit" class="btn" style="padding: 10px 20px;">🔍 Buscar paciente</button>
         {% if q %}
         <a href="{% url 'horario_semanal' %}" class="btn btn-danger" style="padding: 10px 20px;">✖ Limpiar</a>
         {% endif %}

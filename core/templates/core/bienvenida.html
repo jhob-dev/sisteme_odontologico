@@ -5,6 +5,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Bienvenido - Consultorio Odontológico</title>
+    <script>
+        (function() {
+            try {
+                var tema = localStorage.getItem('theme') || 'light';
+                document.documentElement.setAttribute('data-theme', tema);
+            } catch (e) {}
+        })();
+    </script>
     <style>
         @font-face {
             font-family: 'Poppins';
@@ -179,11 +187,99 @@
             border-radius: 20px;
             backdrop-filter: blur(10px);
         }
+        .logo-img {
+            display: block;
+            margin: 0 auto 20px;
+            height: 100px;
+            width: 100px;
+            border-radius: 22px;
+            background: #ffffff;
+            padding: 8px;
+            box-shadow: 0 8px 20px rgba(236, 64, 122, 0.25);
+            animation: bounce 2s infinite;
+        }
+        .btn-theme {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 100;
+            border: none;
+            cursor: pointer;
+            font-size: 20px;
+            padding: 12px 16px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.9);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+            transition: all 0.3s ease;
+        }
+        .btn-theme:hover {
+            transform: translateY(-2px) scale(1.05);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+        }
+        footer .footer-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 25px;
+            text-align: left;
+        }
+        footer .footer-logo {
+            height: 85px;
+            width: auto;
+            border-radius: 14px;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 6px;
+            object-fit: contain;
+            flex-shrink: 0;
+        }
+        footer .footer-texto {
+            flex: 1;
+            text-align: center;
+        }
+        /* ===== Modo oscuro ===== */
+        [data-theme="dark"] body {
+            background: linear-gradient(135deg, #1a1030 0%, #241533 50%, #141126 100%);
+            color: #f3e8ff;
+        }
+        [data-theme="dark"] .welcome-container {
+            background: #2b2140;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+        }
+        [data-theme="dark"] h1,
+        [data-theme="dark"] .feature h3,
+        [data-theme="dark"] .info-box h3 {
+            color: #f8bbd0;
+        }
+        [data-theme="dark"] p,
+        [data-theme="dark"] .feature p,
+        [data-theme="dark"] .info-box ul,
+        [data-theme="dark"] .info-box li {
+            color: #d8b4e2;
+        }
+        [data-theme="dark"] .feature {
+            background: linear-gradient(135deg, #35284d 0%, #3d2d58 100%);
+        }
+        [data-theme="dark"] .info-box {
+            background: linear-gradient(135deg, #4a2b52 0%, #3d2d58 100%);
+        }
+        [data-theme="dark"] .btn-theme {
+            background: #35284d;
+        }
+        @media (max-width: 768px) {
+            footer .footer-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            footer .footer-logo {
+                height: 70px;
+            }
+        }
     </style>
 </head>
 <body>
+    <button type="button" id="themeToggle" class="btn-theme" title="Cambiar modo claro/oscuro">🌙</button>
     <div class="welcome-container">
-        <div class="logo">🦷</div>
+        <img src="{% static 'img/logo.svg' %}" class="logo-img" alt="Logo del consultorio">
         <h1>Sistema de Gestión Odontológica</h1>
         <p>Bienvenido al sistema completo para la gestión de consultorio odontológico. Administre pacientes, citas, historias clínicas y pagos de manera eficiente.</p>
         
@@ -221,17 +317,49 @@
         </div>
     </div>
     <footer>
-        <div>
-            <p class="footer-titulo">Diseñado por los estudiantes del Programa Nacional de Formación en Informática (PNFI) Trayecto III:</p>
-            <div class="footer-nombres">
-                <span>Corvo Rossy</span>
-                <span>Flores Josiel</span>
-                <span>López German</span>
-                <span>Marcano Jhobanni</span>
-                <span>Rodríguez Jesus</span>
-                <span>Vallejo Zaidymar</span>
+        <div class="footer-content">
+            <img src="{% static 'img/utdft.jpeg' %}" class="footer-logo" alt="Universidad Territorial Deltaica Francisco Tamayo">
+            <div class="footer-texto">
+                <p class="footer-titulo">Diseñado por los estudiantes del Programa Nacional de Formación en Informática (PNFI) Trayecto III, de la Universidad Territorial Deltaica "Francisco Tamayo" (UTDFT):</p>
+                <div class="footer-nombres">
+                    <span>Corvo Rossy</span>
+                    <span>Flores Josiel</span>
+                    <span>López German</span>
+                    <span>Marcano Jhobanni</span>
+                    <span>Rodríguez Jesus</span>
+                    <span>Vallejo Zaidymar</span>
+                </div>
             </div>
+            <img src="{% static 'img/pnfi.jpeg' %}" class="footer-logo" alt="Programa Nacional de Formación en Informática">
         </div>
     </footer>
+    <script>
+        function actualizarIconoTema() {
+            const boton = document.getElementById('themeToggle');
+            if (boton) {
+                const oscuro = document.documentElement.getAttribute('data-theme') === 'dark';
+                boton.textContent = oscuro ? '☀️' : '🌙';
+                boton.title = oscuro ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro';
+            }
+        }
+
+        function toggleTema() {
+            const oscuro = document.documentElement.getAttribute('data-theme') === 'dark';
+            const tema = oscuro ? 'light' : 'dark';
+            document.documentElement.setAttribute('data-theme', tema);
+            try {
+                localStorage.setItem('theme', tema);
+            } catch (e) {}
+            actualizarIconoTema();
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            actualizarIconoTema();
+            const botonTema = document.getElementById('themeToggle');
+            if (botonTema) {
+                botonTema.addEventListener('click', toggleTema);
+            }
+        });
+    </script>
 </body>
 </html>

@@ -85,6 +85,7 @@
             <h3>Historia Clínica</h3>
             <a href="{% url 'historia_clinica' paciente.id %}" class="btn btn-warning">Actualizar Historia Clínica</a>
         </div>
+        <div class="table-responsive">
         <table>
             <tr>
                 <th>Antecedentes Personales:</th>
@@ -111,6 +112,7 @@
                 <td>{{ historia.observaciones_paciente|default:"-" }}</td>
             </tr>
         </table>
+        </div>
     </div>
 
     <div class="card">

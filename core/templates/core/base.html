@@ -5,6 +5,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{% block title %}Consultorio Odontológico{% endblock %}</title>
+    <script>
+        (function() {
+            try {
+                var tema = localStorage.getItem('theme') || 'light';
+                document.documentElement.setAttribute('data-theme', tema);
+            } catch (e) {}
+        })();
+    </script>
     <style>
         @font-face {
             font-family: 'Poppins';
@@ -643,6 +651,203 @@
             from { opacity: 0; transform: translateY(8px); }
             to { opacity: 1; transform: translateY(0); }
         }
+        /* ===== Modo oscuro ===== */
+        [data-theme="dark"] body {
+            background: linear-gradient(135deg, #1a1030 0%, #241533 50%, #141126 100%);
+            color: #f3e8ff;
+        }
+        [data-theme="dark"] .card,
+        [data-theme="dark"] .stat-card,
+        [data-theme="dark"] .horario-day,
+        [data-theme="dark"] .skeleton-card {
+            background: #2b2140;
+            border-color: rgba(236, 64, 122, 0.25);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+        }
+        [data-theme="dark"] .card h3,
+        [data-theme="dark"] h2,
+        [data-theme="dark"] .horario-day h4,
+        [data-theme="dark"] label,
+        [data-theme="dark"] .stat-card p,
+        [data-theme="dark"] .check-item {
+            color: #f8bbd0;
+        }
+        [data-theme="dark"] .stat-card h3 {
+            color: #f48fb1;
+        }
+        [data-theme="dark"] th, td {
+            border-bottom-color: #4a3560;
+        }
+        [data-theme="dark"] tr:hover {
+            background-color: rgba(236, 64, 122, 0.12);
+        }
+        [data-theme="dark"] .check-item {
+            background: #35284d;
+            border-color: #5a4070;
+        }
+        [data-theme="dark"] .check-item:hover {
+            border-color: #ec407a;
+            background: #3d2d58;
+        }
+        [data-theme="dark"] .check-item:has(input[type="checkbox"]:checked) {
+            background: linear-gradient(135deg, #4a2b52 0%, #3a2450 100%);
+        }
+        [data-theme="dark"] input,
+        [data-theme="dark"] select,
+        [data-theme="dark"] textarea {
+            background: #1f1730;
+            color: #f3e8ff;
+            border-color: #5a4070;
+        }
+        [data-theme="dark"] input:focus,
+        [data-theme="dark"] select:focus,
+        [data-theme="dark"] textarea:focus {
+            border-color: #f48fb1;
+            box-shadow: 0 0 0 3px rgba(244, 143, 177, 0.15);
+        }
+        [data-theme="dark"] .cita-item {
+            background: linear-gradient(135deg, #3d2d58 0%, #35284d 100%);
+            color: #f3e8ff;
+        }
+        [data-theme="dark"] .reporte-doc {
+            background: #2b2140;
+            border-color: #f48fb1;
+        }
+        [data-theme="dark"] .reporte-encabezado {
+            border-bottom-color: #f48fb1;
+        }
+        [data-theme="dark"] .reporte-encabezado h3,
+        [data-theme="dark"] .reporte-seccion > h4,
+        [data-theme="dark"] .reporte-filtro strong,
+        [data-theme="dark"] .reporte-stat .valor,
+        [data-theme="dark"] .reporte-tabla th {
+            color: #f8bbd0;
+        }
+        [data-theme="dark"] .reporte-encabezado p,
+        [data-theme="dark"] .reporte-stat .etiqueta,
+        [data-theme="dark"] .reporte-vacio td {
+            color: #d8b4e2;
+        }
+        [data-theme="dark"] .reporte-filtros {
+            background: #35284d;
+            border-color: #5a4070;
+        }
+        [data-theme="dark"] .reporte-filtro {
+            background: #1f1730;
+            border-color: #ec407a;
+            color: #f3e8ff;
+        }
+        [data-theme="dark"] .reporte-stat {
+            background: #35284d;
+            border-color: #f48fb1;
+        }
+        [data-theme="dark"] .reporte-tabla th,
+        [data-theme="dark"] .reporte-tabla td {
+            border-color: #6b4a85;
+        }
+        [data-theme="dark"] .reporte-tabla th {
+            background: #4a2b52;
+            color: #fce4ec;
+        }
+        [data-theme="dark"] .reporte-tabla tbody tr:nth-child(even) {
+            background: #33254a;
+        }
+        [data-theme="dark"] .reporte-tabla tbody tr:hover {
+            background: #3d2d58;
+        }
+        [data-theme="dark"] .reporte-pie {
+            border-top-color: #5a4070;
+            color: #b39ddb;
+        }
+        [data-theme="dark"] .busqueda-sin-resultados {
+            background: #2b2140;
+            border-color: #5a4070;
+            color: #d8b4e2;
+        }
+        [data-theme="dark"] .busqueda-sin-resultados strong {
+            color: #f8bbd0;
+        }
+        [data-theme="dark"] .skeleton {
+            background: linear-gradient(90deg, #3d2d58 25%, #5a4070 50%, #3d2d58 75%);
+            background-size: 200% 100%;
+        }
+        [data-theme="dark"] .btn-theme {
+            background: rgba(255, 255, 255, 0.9);
+            color: #880e4f;
+        }
+        .btn-theme {
+            border: none;
+            cursor: pointer;
+            font-size: 18px;
+            padding: 12px 18px;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+        }
+        .btn-theme:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+        /* ===== Logo en encabezados ===== */
+        .logo-header {
+            height: 52px;
+            width: 52px;
+            vertical-align: middle;
+            margin-right: 12px;
+            border-radius: 12px;
+            background: #ffffff;
+            padding: 4px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+        }
+        .reporte-logo {
+            height: 48px;
+            width: 48px;
+            vertical-align: middle;
+            margin-right: 10px;
+            border-radius: 10px;
+            background: #ffffff;
+            padding: 3px;
+        }
+        /* ===== Footer ===== */
+        footer .footer-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 25px;
+            text-align: left;
+        }
+        footer .footer-logo {
+            height: 85px;
+            width: auto;
+            border-radius: 14px;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 6px;
+            object-fit: contain;
+            flex-shrink: 0;
+        }
+        footer .footer-texto {
+            flex: 1;
+            text-align: center;
+        }
+        /* ===== Ajuste de textos largos ===== */
+        td, .badge, .check-item > span {
+            overflow-wrap: anywhere;
+            word-break: break-word;
+        }
+        .check-item {
+            min-width: 0;
+        }
+        .check-item > span {
+            min-width: 0;
+        }
+        @media (max-width: 768px) {
+            footer .footer-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            footer .footer-logo {
+                height: 70px;
+            }
+        }
         @media print {
             nav, header, footer, .no-print {
                 display: none !important;
@@ -664,7 +869,7 @@
 <body>
     <header>
         <div class="container">
-            <h1>🦷 Consultorio Odontológico</h1>
+            <h1><img src="{% static 'img/logo.svg' %}" class="logo-header" alt="Logo del consultorio"> Consultorio Odontológico</h1>
         </div>
     </header>
     <nav>
@@ -676,6 +881,8 @@
                 <li><a href="{% url 'lista_pagos' %}">💰 Pagos</a></li>
                 <li><a href="{% url 'horario_semanal' %}">🗓️ Horario</a></li>
                 <li><a href="{% url 'reportes' %}">📊 Reportes</a></li>
+                <li><a href="{% static 'manual/Manual_Usuario_Acceso_Odontologico_21-11-26.docx' %}" target="_blank" title="Ver o descargar el manual de usuario">📖 Manual</a></li>
+                <li><button type="button" id="themeToggle" class="btn-theme" title="Cambiar modo claro/oscuro">🌙</button></li>
                 <li><a href="{% url 'logout' %}" class="btn btn-danger" style="padding: 12px 25px;">🚪 Cerrar Sesión</a></li>
             </ul>
         </div>
@@ -684,16 +891,20 @@
         {% block content %}{% endblock %}
     </main>
     <footer>
-        <div class="container">
-            <p class="footer-titulo">Diseñado por los estudiantes del Programa Nacional de Formación en Informática (PNFI) Trayecto III:</p>
-            <div class="footer-nombres">
-                <span>Corvo Rossy</span>
-                <span>Flores Josiel</span>
-                <span>López German</span>
-                <span>Marcano Jhobanni</span>
-                <span>Rodríguez Jesus</span>
-                <span>Vallejo Zaidymar</span>
+        <div class="container footer-content">
+            <img src="{% static 'img/utdft.jpeg' %}" class="footer-logo" alt="Universidad Territorial Deltaica Francisco Tamayo">
+            <div class="footer-texto">
+                <p class="footer-titulo">Diseñado por los estudiantes del Programa Nacional de Formación en Informática (PNFI) Trayecto III, de la Universidad Territorial Deltaica "Francisco Tamayo" (UTDFT):</p>
+                <div class="footer-nombres">
+                    <span>Corvo Rossy</span>
+                    <span>Flores Josiel</span>
+                    <span>López German</span>
+                    <span>Marcano Jhobanni</span>
+                    <span>Rodríguez Jesus</span>
+                    <span>Vallejo Zaidymar</span>
+                </div>
             </div>
+            <img src="{% static 'img/pnfi.jpeg' %}" class="footer-logo" alt="Programa Nacional de Formación en Informática">
         </div>
     </footer>
     
@@ -804,7 +1015,7 @@
             const urls = new Set();
             document.querySelectorAll('nav a[href], main a.btn[href], .card a.btn[href]').forEach(function(a) {
                 const href = a.getAttribute('href');
-                if (href && href.startsWith('/') && !href.startsWith('/logout') && !href.startsWith('/admin')) {
+                if (href && href.startsWith('/') && !href.startsWith('/logout') && !href.startsWith('/login') && !href.startsWith('/admin')) {
                     urls.add(href);
                 }
             });
@@ -923,8 +1134,32 @@
             }
         }
 
+        function actualizarIconoTema() {
+            const boton = document.getElementById('themeToggle');
+            if (boton) {
+                const oscuro = document.documentElement.getAttribute('data-theme') === 'dark';
+                boton.textContent = oscuro ? '☀️' : '🌙';
+                boton.title = oscuro ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro';
+            }
+        }
+
+        function toggleTema() {
+            const oscuro = document.documentElement.getAttribute('data-theme') === 'dark';
+            const tema = oscuro ? 'light' : 'dark';
+            document.documentElement.setAttribute('data-theme', tema);
+            try {
+                localStorage.setItem('theme', tema);
+            } catch (e) {}
+            actualizarIconoTema();
+        }
+
         document.addEventListener('DOMContentLoaded', function() {
             initializeInputValidation();
+            actualizarIconoTema();
+            const botonTema = document.getElementById('themeToggle');
+            if (botonTema) {
+                botonTema.addEventListener('click', toggleTema);
+            }
             inicializarBusquedaEnVivo();
             precargarVistas();
             const main = document.querySelector('main.container');

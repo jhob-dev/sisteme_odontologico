@@ -19,7 +19,6 @@
                 <option value="cancelada" {% if estado_filter == 'cancelada' %}selected{% endif %}>Cancelada</option>
             </select>
             {% include 'core/_busqueda.html' %}
-            <button type="submit" class="btn" style="padding: 10px 20px;">🔍 Buscar</button>
             {% if q %}
             <a href="{% url 'lista_citas' %}{% if estado_filter %}?estado={{ estado_filter }}{% endif %}" class="btn btn-danger" style="padding: 10px 20px;">✖ Limpiar</a>
             {% endif %}
