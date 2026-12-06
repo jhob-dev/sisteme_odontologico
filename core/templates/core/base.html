@@ -61,7 +61,7 @@
             min-height: 100vh;
         }
         .container {
-            max-width: 1200px;
+            max-width: 1400px;
             margin: 0 auto;
             padding: 20px;
         }
@@ -295,10 +295,14 @@
             font-weight: 500;
         }
         .badge {
+            display: inline-block;
             padding: 6px 15px;
+            margin: 3px 4px;
             border-radius: 20px;
             font-size: 12px;
             font-weight: 600;
+            line-height: 1.4;
+            vertical-align: middle;
         }
         .badge-pendiente {
             background-color: #ffa726;
@@ -771,6 +775,36 @@
             background: linear-gradient(90deg, #3d2d58 25%, #5a4070 50%, #3d2d58 75%);
             background-size: 200% 100%;
         }
+        [data-theme="dark"] main a {
+            color: #f48fb1;
+        }
+        [data-theme="dark"] main a:hover {
+            color: #fce4ec;
+        }
+        [data-theme="dark"] .field-error {
+            color: #ff8a80;
+        }
+        [data-theme="dark"] .busqueda-sin-resultados .sugerencia {
+            color: #d8b4e2;
+        }
+        [data-theme="dark"] input::placeholder,
+        [data-theme="dark"] textarea::placeholder {
+            color: #b39ddb;
+        }
+        [data-theme="dark"] .badge-pendiente {
+            background-color: #b45309;
+        }
+        [data-theme="dark"] .badge-confirmada {
+            background-color: #1d4ed8;
+        }
+        [data-theme="dark"] .badge-completada,
+        [data-theme="dark"] .badge-pagado {
+            background-color: #15803d;
+        }
+        [data-theme="dark"] .badge-no_pagado,
+        [data-theme="dark"] .badge-cancelada {
+            background-color: #b91c1c;
+        }
         [data-theme="dark"] .btn-theme {
             background: rgba(255, 255, 255, 0.9);
             color: #880e4f;
@@ -829,9 +863,13 @@
             text-align: center;
         }
         /* ===== Ajuste de textos largos ===== */
-        td, .badge, .check-item > span {
+        td, .check-item > span {
             overflow-wrap: anywhere;
             word-break: break-word;
+        }
+        .badge {
+            overflow-wrap: break-word;
+            word-break: normal;
         }
         .check-item {
             min-width: 0;
@@ -875,13 +913,13 @@
     <nav>
         <div class="container">
             <ul>
-                <li><a href="{% url 'dashboard' %}">🏠 Dashboard</a></li>
+                <li><a href="{% url 'dashboard' %}">🏠 Panel principal</a></li>
                 <li><a href="{% url 'lista_pacientes' %}">👥 Pacientes</a></li>
                 <li><a href="{% url 'lista_citas' %}">📅 Citas</a></li>
                 <li><a href="{% url 'lista_pagos' %}">💰 Pagos</a></li>
                 <li><a href="{% url 'horario_semanal' %}">🗓️ Horario</a></li>
                 <li><a href="{% url 'reportes' %}">📊 Reportes</a></li>
-                <li><a href="{% static 'manual/Manual_Usuario_Acceso_Odontologico_21-11-26.docx' %}" target="_blank" title="Ver o descargar el manual de usuario">📖 Manual</a></li>
+                <li><a href="{% static 'manual/Manual_Usuario_Acceso_Odontologico_4-12-26.docx' %}" target="_blank" title="Ver o descargar el manual de usuario">📖 Manual</a></li>
                 <li><button type="button" id="themeToggle" class="btn-theme" title="Cambiar modo claro/oscuro">🌙</button></li>
                 <li><a href="{% url 'logout' %}" class="btn btn-danger" style="padding: 12px 25px;">🚪 Cerrar Sesión</a></li>
             </ul>
@@ -1041,6 +1079,12 @@
                 mostrarSkeleton();
             }
         }, true);
+
+        window.addEventListener('pageshow', function(event) {
+            if (event.persisted) {
+                window.location.reload();
+            }
+        });
 
         document.addEventListener('submit', function(e) {
             const form = e.target;

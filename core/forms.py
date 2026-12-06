@@ -322,7 +322,8 @@ class TratamientoForm(forms.ModelForm):
             'descripcion': forms.Textarea(attrs={
                 'rows': 4,
                 'required': True,
-                'placeholder': 'Describe el tratamiento realizado...',
+                'maxlength': '255',
+                'placeholder': 'Describe el tratamiento realizado (máx. 255 caracteres)...',
             }),
             'diente': forms.TextInput(attrs={
                 'inputmode': 'numeric',

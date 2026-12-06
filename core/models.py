@@ -120,7 +120,7 @@ class HistoriaClinica(models.Model):
 class Tratamiento(models.Model):
     historia_clinica = models.ForeignKey(HistoriaClinica, on_delete=models.CASCADE, related_name='tratamientos')
     cita = models.ForeignKey(Cita, on_delete=models.SET_NULL, null=True, blank=True, related_name='tratamientos')
-    descripcion = models.TextField()
+    descripcion = models.CharField(max_length=255)
     diente = models.CharField(
         max_length=10, blank=True, null=True,
         help_text="Número de diente si aplica"

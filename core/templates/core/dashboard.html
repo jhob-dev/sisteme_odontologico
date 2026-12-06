@@ -1,14 +1,11 @@
 {% extends 'core/base.html' %}
 
-{% block title %}Dashboard - Consultorio Odontológico{% endblock %}
+{% block title %}Panel principal - Consultorio Odontológico{% endblock %}
 
 {% block content %}
-    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 35px;">
-        <div>
-            <h2>🏠 Dashboard</h2>
-            <p style="color: #7b1fa2; font-size: 16px;">Bienvenido al sistema de gestión odontológica</p>
-        </div>
-        <a href="{% url 'logout' %}" class="btn btn-danger">🚪 Cerrar Sesión</a>
+    <div style="margin-bottom: 35px;">
+        <h2>🏠 Panel principal</h2>
+        <p style="color: #7b1fa2; font-size: 16px;">Bienvenido al sistema de gestión odontológica</p>
     </div>
     
     <div class="stats">

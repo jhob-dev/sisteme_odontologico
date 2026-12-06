@@ -29,12 +29,19 @@ class PageCacheMiddleware:
             )
 
         content_type = response.get('Content-Type', '')
+        cache_control = response.get('Cache-Control', '').lower()
+        opted_out = (
+            'no-store' in cache_control
+            or 'no-cache' in cache_control
+            or 'max-age=0' in cache_control.replace(' ', '')
+        )
         if (
             request.method == 'GET'
             and getattr(request, 'user', None) is not None
             and request.user.is_authenticated
             and response.status_code == 200
             and content_type.startswith('text/html')
+            and not opted_out
         ):
             response['Cache-Control'] = 'private, max-age=60'
             vary = response.get('Vary', '')
